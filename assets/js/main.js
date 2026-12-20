@@ -1,30 +1,43 @@
-/* ValidusCast — shared behaviour (nav, reveal-on-scroll, footer year) */
+/* ValidusCast: menu and video behaviour */
 (function () {
-  var nav = document.querySelector('.nav');
-  var toggle = document.querySelector('.nav-toggle');
-  if (nav && toggle) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  var nav = document.querySelector('.nav'), toggle = document.querySelector('.nav-toggle');
+  if (toggle) toggle.addEventListener('click', function () {
+    toggle.setAttribute('aria-expanded', nav.classList.toggle('open'));
+  });
+
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Each .clip has a video, a play button and an input/result row.
+     data-result is the second at which the video moves from input to result. */
+  document.querySelectorAll('.clip').forEach(function (clip) {
+    var v = clip.querySelector('video'), btn = clip.querySelector('.play');
+    var cells = clip.querySelectorAll('.io > div'), at = parseFloat(clip.dataset.result);
+    var userPaused = still;
+
+    function label() {
+      btn.classList.toggle('paused', v.paused);
+      btn.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video');
+    }
+    function mark() {
+      var r = v.currentTime >= at;
+      cells[0].classList.toggle('on', !r);
+      cells[1].classList.toggle('on', r);
+    }
+    function play() { var p = v.play(); if (p) p.catch(label); }
+
+    v.addEventListener('play', label);
+    v.addEventListener('pause', label);
+    v.addEventListener('timeupdate', mark);
+    btn.addEventListener('click', function () {
+      userPaused = !v.paused;
+      if (v.paused) play(); else v.pause();
     });
-  }
+    label();
 
-  var els = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (el) { io.observe(el); });
-  } else {
-    els.forEach(function (el) { el.classList.add('in'); });
-  }
-
-  document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
-
-  // Respect reduced-motion: pause background videos
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
-  }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting) { if (!userPaused) play(); } else v.pause();
+      }, { threshold: 0.25 }).observe(v);
+    } else if (!still) play();
+  });
 })();

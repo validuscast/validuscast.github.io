@@ -27,8 +27,9 @@
     var data = {
       name: form.name.value.trim(),
       email: form.email.value.trim(),
+      company: form.company.value.trim(),
       message: form.message.value.trim(),
-      _subject: 'New message from validuscast.github.io — ' + form.name.value.trim(),
+      _subject: 'New message from validuscast.github.io: ' + form.name.value.trim(),
       _replyto: form.email.value.trim(),
       _template: 'table',
       _captcha: 'false'
@@ -48,7 +49,7 @@
       .then(function (res) {
         if (res.ok && String(res.j.success) !== 'false') {
           form.reset();
-          setStatus('Thank you — your message is on its way. We will get back to you soon.', 'ok');
+          setStatus('Message sent. We will reply by e-mail.', 'ok');
         } else {
           throw new Error(res.j && res.j.message ? res.j.message : 'Request failed');
         }
@@ -59,5 +60,5 @@
       .finally(function () { btn.disabled = false; });
   });
 
-  if (/[?&]sent=1/.test(location.search)) setStatus('Thank you — your message is on its way.', 'ok');
+  if (/[?&]sent=1/.test(location.search)) setStatus('Message sent. We will reply by e-mail.', 'ok');
 })();

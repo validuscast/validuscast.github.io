@@ -3,20 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact — ValidusCast</title>
-  <meta name="description" content="Get in touch with ValidusCast, Kothrud, Pune, India.">
-  <meta name="theme-color" content="#000000">
+  <title>Contact: ValidusTech</title>
+  <meta name="description" content="Send us a part or a question. ValidusTech, Kothrud, Pune.">
+  <meta property="og:title" content="Contact: ValidusTech">
+  <meta property="og:description" content="Send us a part or a question. ValidusTech, Kothrud, Pune.">
+  <meta property="og:image" content="https://validuscast.github.io/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="page-fixed contact-body">
+<body>
 
   <header class="nav">
-    <div class="container">
-      <a class="brand" href="index.html"><img src="assets/img/logo-white.png" alt="">ValidusCast</a>
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/img/logo-black.png" alt="" width="26" height="24">ValidusTech</a>
       <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
@@ -28,55 +30,45 @@
     </div>
   </header>
 
-  <main class="contact">
-    <!-- Left: FNO-predicted thermal field (Cool to Warm) -->
-    <div class="contact-visual">
-      <video autoplay muted loop playsinline preload="auto" poster="assets/img/fno-field.jpg" aria-hidden="true">
-        <source src="assets/video/fno-field.mp4" type="video/mp4">
-      </video>
-    </div>
-
-    <!-- Right: contact card -->
-    <div class="contact-panel">
-      <div class="contact-card">
-        <div class="eyebrow"><span class="dot"></span>Contact</div>
-        <h1>We would love to hear from you</h1>
-        <p>Foundries, researchers, investors and students: tell us what you are working on.</p>
-
+  <main class="page">
+    <section class="wrap">
+      <h1>Send us a part.</h1>
+      <div class="contact">
         <!-- Works without JavaScript too (falls back to a normal POST to FormSubmit). -->
         <form id="contact-form" action="https://formsubmit.co/validuscast@gmail.com" method="POST" novalidate>
           <input type="hidden" name="_subject" value="New message from validuscast.github.io">
           <input type="hidden" name="_next" value="https://validuscast.github.io/contact.html?sent=1">
           <input type="hidden" name="_captcha" value="false">
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="4" placeholder="How can we help?" required></textarea>
-          </div>
-          <div class="form-row">
-            <button class="btn btn--solid" type="submit">Send message <span class="arrow">→</span></button>
-            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
-          </div>
+          <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="company">Company (optional)</label><input id="company" name="company" type="text" autocomplete="organization"></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="message">Part, process, quantity</label><textarea id="message" name="message" rows="5" required></textarea></div>
+          <button class="btn" type="submit">Send message</button>
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
         </form>
-
-        <div class="contact-lines">
-          <div><span>Email</span><a href="mailto:validuscast@gmail.com">validuscast@gmail.com</a></div>
-          <div><span>Address</span>Kothrud, Pune, India</div>
-          <div><span>YouTube</span><a href="https://www.youtube.com/@validuscast" target="_blank" rel="noopener">@validuscast</a></div>
-          <div><span>GitHub</span><a href="https://github.com/validuscast" target="_blank" rel="noopener">github.com/validuscast</a></div>
-        </div>
+        <dl class="rows">
+          <div><dt>STEP file</dt><dd>Email it to <a class="link" href="mailto:validuscast@gmail.com?subject=Part%20for%20die%20design">validuscast@gmail.com</a></dd></div>
+          <div><dt>Address</dt><dd>Kothrud, Pune, India</dd></div>
+          <div><dt>LinkedIn</dt><dd><a class="link" href="https://www.linkedin.com/company/validus-tech-consulting/" target="_blank" rel="noopener">ValidusTech</a></dd></div>
+          <div><dt>YouTube</dt><dd><a class="link" href="https://www.youtube.com/@validuscast" target="_blank" rel="noopener">@validuscast</a></dd></div>
+          <div><dt>GitHub</dt><dd><a class="link" href="https://github.com/validuscast" target="_blank" rel="noopener">github.com/validuscast</a></dd></div>
+        </dl>
       </div>
-    </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© 2026 ValidusTech, Kothrud, Pune. ValidusCast is a product of ValidusTech.</span>
+      <ul>
+        <li><a href="mailto:validuscast@gmail.com">validuscast@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/company/validus-tech-consulting/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@validuscast" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://github.com/validuscast" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
 
   <script src="assets/js/main.js"></script>
   <script src="assets/js/contact.js"></script>
