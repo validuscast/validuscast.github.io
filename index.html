@@ -23,7 +23,6 @@
       <ul class="nav-links">
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="demo.html">Demo</a></li>
         <li><a href="blogs.html">Blogs</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -31,77 +30,45 @@
   </header>
 
   <main>
-    <section class="hero wrap">
-      <div class="hero-top">
-        <div>
-          <h1>Hours of die design.<br>Done in minutes.</h1>
-          <p class="product">ValidusCast, by ValidusTech</p>
-        </div>
-        <a class="btn" href="contact.html">Send us a part</a>
-      </div>
-      <div class="clip" data-result="5.6">
-        <button class="play paused" type="button" aria-label="Play video"></button>
-        <video muted loop playsinline preload="auto" width="1920" height="1080" poster="assets/img/gearbox-input.jpg" aria-label="A gearbox cover, then the die formed around it, shown solid and then see-through">
-          <source src="assets/video/gearbox-die-small.mp4" type="video/mp4" media="(max-width: 860px)">
-          <source src="assets/video/gearbox-die.mp4" type="video/mp4">
-        </video>
-        <div class="io">
-          <div class="on"><b>Input</b><span>Gearbox cover.</span><span>One STEP file</span></div>
-          <div><b>Result</b><span>Die design in 3D, with drawings.</span><span>28 minutes</span></div>
-        </div>
-      </div>
+    <section class="wrap strip">
+      <p class="product">ValidusCast, by ValidusTech</p>
+      <ol class="map">
+        <li><span>01</span><b>Part</b>STEP file</li>
+        <li class="vc"><span>02</span><b>Die design</b>Minutes</li>
+        <li class="vc"><span>03</span><b>Casting result</b>Seconds</li>
+        <li class="vc"><span>04</span><b>Drawings and machining list</b>PDF and table</li>
+      </ol>
     </section>
 
-    <section class="sec wrap">
-      <div class="sec-head">
-        <h2>Casting results in seconds.</h2>
-        <p class="grey">Give the part, the pouring temperature and the mould temperature. See how the casting cools.</p>
-      </div>
-      <div class="two">
-      <div class="clip" data-result="4.2">
-        <button class="play paused" type="button" aria-label="Play video"></button>
-        <video muted loop playsinline preload="metadata" width="1600" height="900" poster="assets/img/brake-lever.jpg" aria-label="A brake lever, then its temperature from pour to cold">
-          <source src="assets/video/brake-lever.mp4" type="video/mp4">
-        </video>
-        <div class="io">
-          <div class="on"><b>Input</b><span>Brake lever.</span><span>Pour 727&nbsp;°C, mould 69&nbsp;°C</span></div>
-          <div><b>Result</b><span>Temperature through cooling.</span><span>1.7 seconds</span></div>
+    <section class="wrap stage">
+      <div class="panel" data-viewer="gearbox" data-src="assets/data/gearbox">
+        <h1>Hours of die design.<br>Done in minutes.</h1>
+        <div class="view">
+          <canvas aria-label="Gearbox cover and its casting die in 3D. Drag to turn."></canvas>
+          <p class="hint">Drag to turn</p>
         </div>
-        <div class="heat"><span>727&nbsp;°C</span><i></i><span>69&nbsp;°C</span></div>
-      </div>
-      <div class="clip" data-result="4.2">
-        <button class="play paused" type="button" aria-label="Play video"></button>
-        <video muted loop playsinline preload="metadata" width="1600" height="900" poster="assets/img/flange.jpg" aria-label="A flange, then its temperature from pour to cold">
-          <source src="assets/video/flange.mp4" type="video/mp4">
-        </video>
-        <div class="io">
-          <div class="on"><b>Input</b><span>Flange.</span><span>Pour 711&nbsp;°C, mould 98&nbsp;°C</span></div>
-          <div><b>Result</b><span>Temperature through cooling.</span><span>9.2 seconds</span></div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Show">
+            <button type="button" data-view="part" aria-pressed="true">Part</button>
+            <button type="button" data-view="die" aria-pressed="false">Die</button>
+          </div>
+          <p class="note">Gearbox cover, 290 × 240 × 298&nbsp;mm.<br>Die designed in 28 minutes.</p>
         </div>
-        <div class="heat"><span>711&nbsp;°C</span><i></i><span>98&nbsp;°C</span></div>
       </div>
-      </div>
-    </section>
 
-    <section class="sec wrap">
-      <div class="two">
-        <div>
-        <h2 class="col-h">You send</h2>
-        <dl class="rows">
-          <div><dt>Part</dt><dd>3D CAD, STEP file</dd></div>
-          <div><dt>Process</dt><dd>High-pressure, gravity, or gravity with sand cores</dd></div>
-          <div><dt>Alloy</dt><dd>Aluminium casting alloy</dd></div>
-          <div><dt>Volume</dt><dd>Parts per year</dd></div>
-        </dl>
+      <div class="panel" data-viewer="cooling" data-src="assets/data/brake-lever">
+        <h2 class="h1">Casting results<br>in seconds.</h2>
+        <div class="view">
+          <canvas aria-label="Brake lever coloured by temperature. Drag to turn."></canvas>
+          <p class="hint">Drag to turn</p>
+          <div class="legend"><output data-out="lo"></output><i class="heat-bar"></i><output data-out="hi"></output></div>
         </div>
-        <div>
-        <h2 class="col-h">You get</h2>
-        <dl class="rows">
-          <div><dt>Die</dt><dd>3D assembly, STEP file</dd></div>
-          <div><dt>Drawings</dt><dd>2D drawing set, PDF</dd></div>
-          <div><dt>Machining</dt><dd>List of what is cast and what is machined</dd></div>
-          <div><dt>Casting</dt><dd>Temperature through cooling</dd></div>
-        </dl>
+        <div class="controls sim">
+          <label><span>Pour <output data-out="pour"></output></span><input type="range" name="pour" step="1" value="740"></label>
+          <label><span>Mould <output data-out="mould"></output></span><input type="range" name="mould" step="1" value="60"></label>
+          <button class="btn" type="button" data-go>Simulate</button>
+          <label class="time"><span>Time after pour <output data-out="time"></output></span><input type="range" name="time" min="0" step="1" value="0"></label>
+          <p class="note">Brake lever, LM6. A trained surrogate model gives the full cooling history in under 3 seconds. No simulation queue.</p>
         </div>
       </div>
     </section>
@@ -113,6 +80,7 @@
       </div>
     </section>
   </main>
+  <script type="module" src="assets/js/viewers.js"></script>
 
   <footer class="footer">
     <div class="wrap">
