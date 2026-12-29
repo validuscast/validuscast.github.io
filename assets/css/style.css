@@ -224,3 +224,7 @@ input[type="range"] { width: 100%; accent-color: var(--ink); margin: 0; height: 
 .controls + .note, .sim .note + .note { margin-top: 0; }
 .footer span { line-height: 1.5; }
 .panel.failed .seg, .panel.failed .sim > label, .panel.failed .sim > .btn { display: none; }
+/* v4: panels grow with their content; the 3D view has its own height */
+.stage { height: auto; min-height: 0; }
+.view { flex: none; height: clamp(300px, 52svh, 620px); }
+@media (max-width: 860px) { .view { height: 78vw; max-height: 460px; } }
