@@ -8,6 +8,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- shared viewer: scene, lights, drag to turn ---------- */
 function viewer(box, opts) {
   const canvas = box.querySelector('canvas');
+  const t = document.createElement('canvas');
+  if (!(t.getContext('webgl2') || t.getContext('webgl'))) throw new Error('no WebGL');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -128,7 +130,7 @@ async function gearbox(box) {
   btns.forEach(b => b.addEventListener('click', () => {
     const die = b.dataset.view === 'die';
     btns.forEach(x => x.setAttribute('aria-pressed', x === b));
-    dieParts.forEach(p => p.visible = die);
+    dieParts.forEach(p => p.visible = die); box.classList.toggle('die-on', die);
     kt = die ? 1 : 0; v.redraw();
   }));
   box.classList.add('ready');
@@ -201,11 +203,11 @@ async function cooling(box) {
   }
   function labels() { ui.pv.textContent = ui.pour.value + ' °C'; ui.mv.textContent = ui.mould.value + ' °C'; }
   function run() {
-    ui.go.disabled = true; ui.go.textContent = 'Simulating…';
+    ui.go.disabled = true; ui.go.textContent = 'Loading…';
     setTimeout(() => {                        // let the label paint first
       compute(); show(0); playing = !still; acc = 0;
       if (still) show(F - 1);
-      ui.go.disabled = false; ui.go.textContent = 'Simulate';
+      ui.go.disabled = false; ui.go.textContent = 'Show cooling';
       box.classList.add('has-result'); box.classList.remove('stale');
     }, 30);
   }
