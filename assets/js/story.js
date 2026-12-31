@@ -48,7 +48,7 @@
     if (!im || im === shown) return; shown = im;
     var W = cv.width, H = cv.height, s = Math.min(W / im.naturalWidth, H / im.naturalHeight);
     var w = im.naturalWidth * s, h = im.naturalHeight * s;
-    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#f1f2ee'; ctx.fillRect(0, 0, W, H);
     ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
   }
   function setStep(k) {

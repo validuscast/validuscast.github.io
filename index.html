@@ -9,7 +9,7 @@
   <meta property="og:description" content="ValidusCast generates a first-pass casting die design from the CAD of your part, with the reasoning behind each key decision.">
   <meta property="og:image" content="https://validuscast.github.io/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f1f2ee">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=7">
@@ -51,7 +51,7 @@
         <p class="story-head"><i></i>One job, from part to die: HPDC housing</p>
         <div class="story-steps">
           <div class="sstep on"><span class="k">01 / 07</span><h2>Your part</h2><p>You send the STEP file of the part. Nothing else is needed to start.</p><dl class="facts"><div><dt>Size</dt><dd>84 × 271 × 263 mm</dd></div><div><dt>Weight</dt><dd>1.37 kg</dd></div><div><dt>Wall</dt><dd>3.6 mm</dd></div><div><dt>Process</dt><dd>HPDC, AC-44100</dd></div></dl></div>
-          <div class="sstep"><span class="k">02 / 07</span><h2>The as-cast part</h2><p>The part as it leaves the die. <span class="hl">Yellow</span> is the metal we add: machining stock on the faces you machine, small holes filled for drilling, and contraction allowance.</p><dl class="facts"><div><dt>Machining stock</dt><dd>1.3 mm, 11 faces</dd></div><div><dt>Holes filled</dt><dd>10</dd></div><div><dt>Contraction</dt><dd>1.0 %</dd></div><div><dt>Draft</dt><dd>0.6° / 1.2° cores</dd></div></dl></div>
+          <div class="sstep"><span class="k">02 / 07</span><h2>The as-cast part</h2><p>The part as it leaves the die. The <span class="hl">highlighted</span> metal is what we add: machining stock on the faces you machine, small holes filled for drilling, and contraction allowance.</p><dl class="facts"><div><dt>Machining stock</dt><dd>1.3 mm, 11 faces</dd></div><div><dt>Holes filled</dt><dd>10</dd></div><div><dt>Contraction</dt><dd>1.0 %</dd></div><div><dt>Draft</dt><dd>0.6° / 1.2° cores</dd></div></dl></div>
           <div class="sstep"><span class="k">03 / 07</span><h2>Gating</h2><p>Biscuit, runner, gates, overflows and vents, sized to the part and the machine.</p><dl class="facts"><div><dt>Gates</dt><dd>3, at 40 m/s</dd></div><div><dt>Overflows</dt><dd>6, with vents</dd></div><div><dt>Fill time</dt><dd>49.5 ms</dd></div><div><dt>Yield</dt><dd>76 %</dd></div></dl></div>
           <div class="sstep"><span class="k">04 / 07</span><h2>Filling</h2><p>How the metal fills the cavity. Left to right: metal temperature, metal speed, and air still in the cavity (blue).</p><dl class="facts"><div><dt>Fill</dt><dd>54 ms</dd></div><div><dt>Metal at the end</dt><dd>99.4 %</dd></div></dl><span class="flag">Test run on an earlier gating with 4 gates</span></div>
           <div class="sstep"><span class="k">05 / 07</span><h2>Solidification</h2><p>Where the casting freezes last. Colour shows metal temperature, red hot to blue cold.</p><span class="flag">Test run on an earlier gating with 4 gates</span></div>
@@ -62,7 +62,7 @@
           <canvas aria-label="HPDC housing: part, as-cast part, gating and die"></canvas>
           <div class="sv"><video muted loop playsinline preload="none" width="1508" height="722" poster="assets/img/filling-poster.jpg"><source src="assets/video/filling.mp4" type="video/mp4"></video></div>
           <div class="sv"><video muted loop playsinline preload="none" width="730" height="490" poster="assets/img/solid-poster.jpg"><source src="assets/video/solidification.mp4" type="video/mp4"></video></div>
-          <p class="story-legend"><span><i style="background:#c8202a"></i>Biscuit, runner, gates</span><span><i style="background:#ee9a33"></i>Overflows</span><span><i style="background:#fff44f;box-shadow:inset 0 0 0 1px #d9cf2c"></i>Added metal</span><span><i style="background:#3b66e6"></i>Slide</span></p>
+          <p class="story-legend"><span><i style="background:#c8202a"></i>Biscuit, runner, gates</span><span><i style="background:#ee9a33"></i>Overflows</span><span><i style="background:#dcf763;box-shadow:inset 0 0 0 1px #b9d43c"></i>Added metal</span><span><i style="background:#3b66e6"></i>Slide</span></p>
         </div>
         <div class="story-bar" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
       </div>
@@ -87,7 +87,7 @@
 
   <footer class="footer">
     <div class="wrap">
-      <span>© 2026 ValidusTech, Kothrud, Pune. ValidusCast is software from ValidusTech.<br>Die designs are proposals for review by a qualified die designer.</span>
+      <span>© 2026 ValidusTech, Kothrud, Pune. ValidusCast, a ValidusTech undertaking.<br>Die designs are proposals for review by a qualified die designer.</span>
       <ul>
         <li><a href="mailto:validuscast@gmail.com">validuscast@gmail.com</a></li>
         <li><a href="https://www.linkedin.com/company/validus-tech-consulting/" target="_blank" rel="noopener">LinkedIn</a></li>
