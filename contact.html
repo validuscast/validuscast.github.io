@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
 </head>
 <body>
 
@@ -22,7 +22,8 @@
       <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
+        <li><a href="capabilities.html">Capabilities</a></li>
+        <li><a href="research.html">Research</a></li>
         <li><a href="blogs.html">Blogs</a></li>
         <li><a href="contact.html" aria-current="page">Contact</a></li>
       </ul>
@@ -33,17 +34,15 @@
     <section class="wrap">
       <h1>Send us a part.</h1>
       <div class="contact">
-        <!-- Works without JavaScript too (falls back to a normal POST to FormSubmit). -->
-        <form id="contact-form" action="https://formsubmit.co/validuscast@gmail.com" method="POST" novalidate>
-          <input type="hidden" name="_subject" value="New message from validuscast.github.io">
-          <input type="hidden" name="_next" value="https://validuscast.github.io/contact.html?sent=1">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <!-- Send opens a new Gmail message with this text (assets/js/contact.js).
+             Without JavaScript the form opens the visitor's own email app. -->
+        <form id="contact-form" action="mailto:validuscast@gmail.com" method="post" enctype="text/plain" novalidate>
           <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
           <div class="field"><label for="company">Company (optional)</label><input id="company" name="company" type="text" autocomplete="organization"></div>
           <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
           <div class="field"><label for="message">Part, process, quantity</label><textarea id="message" name="message" rows="5" required></textarea></div>
-          <button class="btn" type="submit">Send message</button>
+          <button class="btn" type="submit">Send in Gmail</button>
+          <p class="contact-note">Opens a new Gmail message to validuscast@gmail.com with your text filled in. Attach your STEP file there.</p>
           <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
         </form>
         <dl class="rows">
@@ -71,7 +70,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=4"></script>
-  <script src="assets/js/contact.js?v=4"></script>
+  <script src="assets/js/main.js?v=7"></script>
+  <script src="assets/js/contact.js?v=7"></script>
 </body>
 </html>

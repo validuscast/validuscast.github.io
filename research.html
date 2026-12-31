@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research: ValidusTech</title>
+  <meta name="description" content="Casting simulation and trained models behind ValidusCast: shot sleeve study, the LM6-CastBench dataset (NeurIPS 2026 AIDaR) and a brake lever surrogate model.">
+  <meta property="og:title" content="Research: ValidusTech">
+  <meta property="og:description" content="Casting simulation and trained models behind ValidusCast: shot sleeve study, the LM6-CastBench dataset (NeurIPS 2026 AIDaR) and a brake lever surrogate model.">
+  <meta property="og:image" content="https://validuscast.github.io/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/img/logo-black.png" alt="" width="26" height="24">ValidusTech</a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="capabilities.html">Capabilities</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="wrap r-hero">
+      <h1>The research behind ValidusCast.</h1>
+      <p class="lead">We generate our own casting simulation data, train models on it, and publish the results. <span class="hl">Peer reviewed</span> at NeurIPS 2026.</p>
+      <div class="stats">
+        <div><b>450</b><span>transient casting simulations in our open dataset</span></div>
+        <div><b>2.2 K</b><span>mean error of our brake lever model on shapes it never saw</span></div>
+        <div><b>64</b><span>temperature fields from 0.02 s to 20 min, in one pass</span></div>
+        <div><b>NeurIPS</b><span>2026, AIDaR Workshop, poster</span></div>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="sleeve">
+      <p class="r-sec-k"><i></i>01 · High-pressure die casting</p>
+      <div class="sec-head"><h2>Shot sleeve speed study</h2><p class="grey">The slow shot decides how much air goes into the die with the metal.</p></div>
+      <div class="study">
+        <video autoplay muted loop playsinline preload="metadata" width="1920" height="1080" poster="assets/img/sleeve-poster.jpg" aria-label="Metal and air in the shot sleeve at five plunger speeds">
+          <source src="assets/video/sleeve-study.mp4" type="video/mp4">
+        </video>
+        <aside class="side">
+          <p class="brandline"><img src="assets/img/logo-black.png" alt="" width="22" height="20">ValidusTech</p>
+          <h3>Five plunger speeds, one sleeve</h3>
+          <p>Metal (red) is pushed by the plunger (grey) towards the runner. Too slow leaves a layer of air above the metal. Too fast folds air into it.</p>
+          <p style="color:#fff;font-weight:500">Air left behind when the runner is full</p>
+          <div class="bars">
+            <div><span>0.20 m/s</span><i style="--w:100%"></i><em>13.1 %</em></div>
+            <div class="best"><span>0.30 m/s</span><i style="--w:6.1%"></i><em>0.8 %</em></div>
+            <div><span>0.37 m/s</span><i style="--w:8.4%"></i><em>1.1 %</em></div>
+            <div><span>0.45 m/s</span><i style="--w:10.7%"></i><em>1.4 %</em></div>
+            <div><span>0.60 m/s</span><i style="--w:18.3%"></i><em>2.4 %</em></div>
+          </div>
+          <p>Share of the metal volume. <span class="y">0.30 m/s</span> leaves the least air, 5.5 cm³.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="data">
+      <p class="r-sec-k"><i></i>02 · Data generation</p>
+      <div class="sec-head"><h2>Simulation data, built to train on</h2><p class="grey">Parametric CAD, automatic meshing and batch simulation, from one script.</p></div>
+      <div class="paper" style="margin-bottom:clamp(32px,4vw,56px)">
+        <p class="lead" style="margin:0">Three part families: <span class="hl">brake lever, flange and stepped block</span>. Ten shape variants of each, sampled across their design dimensions. Each variant cast at five pour and three mould temperatures.</p>
+        <dl class="rows">
+          <div><dt>Part families</dt><dd>3</dd></div>
+          <div><dt>Shape variants</dt><dd>10 per family, Latin hypercube sampling</dd></div>
+          <div><dt>Process conditions</dt><dd>5 pour × 3 mould temperatures</dd></div>
+          <div><dt>Simulations</dt><dd>450 transient thermal runs, LM6 sand casting</dd></div>
+          <div><dt>Each run gives</dt><dd>CAD, mesh, voxel grid and the temperature field over time</dd></div>
+        </dl>
+      </div>
+      <div class="figs">
+        <figure><img src="assets/img/research/lm6-workflow.jpg" width="898" height="505" loading="lazy" alt="Workflow from parametric CAD to simulation and dataset"><figcaption><b>Workflow</b>Parametric CAD, sampling, meshing, simulation and post-processing.</figcaption></figure>
+        <figure><img src="assets/img/research/cad-parametrization.jpg" width="1365" height="768" loading="lazy" alt="Design dimensions and ten variants of each part family"><figcaption><b>Shapes</b>Design dimensions and the variants of each family.</figcaption></figure>
+        <figure class="wide"><img src="assets/img/research/lm6-modalities.jpg" width="1522" height="613" loading="lazy" alt="STEP, mesh, voxel grid and temperature field for each family"><figcaption><b>Data per run</b>STEP, mesh, voxel grid and temperature field.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="paper">
+      <p class="r-sec-k"><i></i>03 · Publication</p>
+      <div class="sec-head"><h2>LM6-CastBench</h2><p class="grey">Accepted for a poster at the AIDaR Workshop, NeurIPS 2026.</p></div>
+      <div class="paper">
+        <div>
+          <p class="lead" style="margin:0">A geometry-aware simulation dataset for transient thermal prediction in LM6 sand casting, with a benchmark of two models on <span class="hl">shapes held out from training</span>.</p>
+          <dl class="rows" style="margin-top:28px">
+            <div><dt>Authors</dt><dd>Suhani Kolhatkar, Anand Khandekar</dd></div>
+            <div><dt>Workshop</dt><dd>AIDaR: AI Data Readiness for Scientific Discovery</dd></div>
+            <div><dt>Conference</dt><dd>NeurIPS 2026, Paris</dd></div>
+          </dl>
+          <div class="btns"><a class="btn" href="https://arxiv.org/abs/2611.00619" target="_blank" rel="noopener">Read the paper</a><a class="btn ghost" href="blog/neurips-2026-aidar.html">Announcement</a></div>
+        </div>
+        <div>
+          <table class="res">
+            <caption class="grey" style="text-align:left;font-size:14px;padding-bottom:8px">Mean temperature error on held-out shapes</caption>
+            <thead><tr><th>Part family</th><th>3D U-Net</th><th>MLP</th></tr></thead>
+            <tbody>
+              <tr><td>Brake lever</td><td class="win"><span>2.19 K</span></td><td>8.38 K</td></tr>
+              <tr><td>Flange</td><td class="win"><span>1.03 K</span></td><td>36.75 K</td></tr>
+              <tr><td>Stepped block</td><td class="win"><span>1.86 K</span></td><td>80.71 K</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="figs" style="margin-top:clamp(32px,4vw,56px)">
+        <figure class="wide"><img src="assets/img/research/unet-predictions.jpg" width="1380" height="776" loading="lazy" alt="Target and predicted temperature fields for best, median and worst cases"><figcaption><b>Predictions</b>Simulated and predicted temperature fields, best, median and worst cases.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="surrogate">
+      <p class="r-sec-k"><i></i>04 · Surrogate model</p>
+      <div class="sec-head"><h2>Brake lever cooling, without a new simulation</h2><p class="grey">A neural operator trained on 150 simulations of the brake lever: 10 shapes, 5 pour and 3 mould temperatures.</p></div>
+      <div class="stats" style="margin-top:0;margin-bottom:clamp(32px,4vw,56px)">
+        <div><b>2.23 K</b><span>mean error on two shapes it never saw</span></div>
+        <div><b>0.99993</b><span>R² against the full simulation</span></div>
+        <div><b>5.4 mm</b><span>from the simulated hot spot</span></div>
+        <div><b>64</b><span>temperature fields per run, in one pass</span></div>
+      </div>
+      <div class="stage single">
+        <div class="panel" data-viewer="cooling" data-src="assets/data/brake-lever">
+          <h3>Try it: pick the pour and mould temperatures</h3>
+          <div class="view">
+            <canvas aria-label="Brake lever coloured by temperature. Drag to turn."></canvas>
+            <img class="fallback" src="assets/img/lever-still.jpg" width="1200" height="800" alt="Brake lever coloured by temperature">
+            <p class="hint">Drag to turn</p>
+            <div class="legend"><output data-out="lo"></output><i class="heat-bar"></i><output data-out="hi"></output></div>
+          </div>
+          <div class="controls sim">
+            <label><span>Pour <output data-out="pour"></output></span><input type="range" name="pour" step="1" value="740"></label>
+            <label><span>Mould <output data-out="mould"></output></span><input type="range" name="mould" step="1" value="60"></label>
+            <button class="btn" type="button" data-go>Show cooling</button>
+            <label class="time"><span>Time after pour <output data-out="time"></output></span><input type="range" name="time" min="0" step="1" value="0"></label>
+            <p class="note">Brake lever, LM6, sand mould. The mould temperatures are for sand casting. This demo shows stored simulation results for the temperatures you choose. Our trained model returns the same cooling history for parts close to the shapes it was trained on.</p>
+            <p class="note">Cooling only. Filling, porosity and solidification time are not shown.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="ask">
+        <h2>Send us a part.</h2>
+        <a class="btn" href="contact.html">Contact us</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© 2026 ValidusTech, Kothrud, Pune. ValidusCast is software from ValidusTech.<br>Die designs are proposals for review by a qualified die designer.</span>
+      <ul>
+        <li><a href="mailto:validuscast@gmail.com">validuscast@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/company/validus-tech-consulting/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@validuscast" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://github.com/validuscast" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=7"></script>
+  <script type="module" src="assets/js/viewers.js?v=7"></script>
+</body>
+</html>

@@ -41,3 +41,23 @@
     } else if (!still) play();
   });
 })();
+
+/* About page: filling video plays while in view; the counter shows ms after the metal reaches the gates (54 ms in total) */
+(function () {
+  var v = document.querySelector('.fill-video'), out = document.querySelector('.fill-t');
+  if (!v) return;
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tick() { if (v.duration) out.textContent = (v.currentTime / v.duration * 54).toFixed(1); if (!v.paused) requestAnimationFrame(tick); }
+  v.addEventListener('play', tick); v.addEventListener('seeked', tick);
+  v.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+  if ('IntersectionObserver' in window && !still) {
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }, { threshold: 0.3 }).observe(v);
+  }
+})();
+
+/* About page: the flow video plays while in view */
+(function () {
+  var v = document.querySelector('.flow video');
+  if (!v || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }, { threshold: 0.3 }).observe(v);
+})();

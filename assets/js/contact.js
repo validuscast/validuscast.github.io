@@ -1,64 +1,38 @@
-/* Contact form → validuscast@gmail.com via FormSubmit (https://formsubmit.co)
-   GitHub Pages is static, so a form service relays the message to the inbox.
-
-   FIRST-TIME SETUP: the very first message sent from the live site triggers an
-   activation e-mail from FormSubmit to validuscast@gmail.com. Click "Activate"
-   in that e-mail once; every message after that is delivered normally.
-
-   Optional: after activation FormSubmit e-mails you a random alias string.
-   Replace the address in FORM_ENDPOINT (and in contact.html's form action)
-   with that alias so the e-mail address is not visible in the page source. */
+/* Contact form: pressing Send opens a new Gmail message to validuscast@gmail.com
+   with the subject and text filled in. The visitor presses Send in Gmail.
+   If Gmail does not open (pop-up blocked, or no Gmail account), the status line
+   offers the same message in the visitor's own email app (mailto link). */
 (function () {
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/validuscast@gmail.com';
-
+  var TO = 'validuscast@gmail.com';
   var form = document.getElementById('contact-form');
   if (!form) return;
   var status = document.getElementById('form-status');
-  var btn = form.querySelector('button[type="submit"]');
 
-  function setStatus(msg, cls) {
-    status.textContent = msg;
-    status.className = 'form-status' + (cls ? ' ' + cls : '');
+  function compose() {
+    var name = form.name.value.trim(), company = form.company.value.trim(), msg = form.message.value.trim();
+    var subject = 'Part enquiry from ' + name + (company ? ', ' + company : '');
+    var body = msg + '\n\n' + name + (company ? '\n' + company : '') + '\n' + form.email.value.trim();
+    return { subject: subject, body: body };
   }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (form._honey && form._honey.value) return; // bot
-    var data = {
-      name: form.name.value.trim(),
-      email: form.email.value.trim(),
-      company: form.company.value.trim(),
-      message: form.message.value.trim(),
-      _subject: 'New message from validuscast.github.io: ' + form.name.value.trim(),
-      _replyto: form.email.value.trim(),
-      _template: 'table',
-      _captcha: 'false'
-    };
-    if (!data.name || !data.email || !data.message) {
-      setStatus('Please fill in your name, e-mail and message.', 'err');
+    if (!form.name.value.trim() || !form.email.value.trim() || !form.message.value.trim()) {
+      status.className = 'form-status err';
+      status.textContent = 'Please fill in your name, email and message.';
       return;
     }
-    btn.disabled = true;
-    setStatus('Sending…');
-    fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data)
-    })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (res) {
-        if (res.ok && String(res.j.success) !== 'false') {
-          form.reset();
-          setStatus('Message sent. We will reply by e-mail.', 'ok');
-        } else {
-          throw new Error(res.j && res.j.message ? res.j.message : 'Request failed');
-        }
-      })
-      .catch(function () {
-        setStatus('Something went wrong. Please e-mail us directly at validuscast@gmail.com.', 'err');
-      })
-      .finally(function () { btn.disabled = false; });
+    var c = compose(), q = encodeURIComponent;
+    var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + q(TO) + '&su=' + q(c.subject) + '&body=' + q(c.body);
+    var mailto = 'mailto:' + TO + '?subject=' + q(c.subject) + '&body=' + q(c.body);
+    var w = window.open(gmail, '_blank');
+    if (w) try { w.opener = null; } catch (x) {}
+    status.className = 'form-status ok';
+    status.innerHTML = '';
+    var t = document.createElement('span');
+    t.textContent = w === null ? 'Gmail did not open. ' : 'Your message is ready in Gmail. Press Send there. ';
+    var a = document.createElement('a');
+    a.className = 'link'; a.href = mailto; a.textContent = 'Use my email app instead';
+    status.appendChild(t); status.appendChild(a);
   });
-
-  if (/[?&]sent=1/.test(location.search)) setStatus('Message sent. We will reply by e-mail.', 'ok');
 })();

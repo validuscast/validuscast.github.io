@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ValidusCast by ValidusTech: casting die design in minutes</title>
-  <meta name="description" content="ValidusCast generates a first-pass casting die design from the CAD of your part, in minutes.">
-  <meta property="og:title" content="ValidusCast by ValidusTech: casting die design in minutes">
-  <meta property="og:description" content="ValidusCast generates a first-pass casting die design from the CAD of your part, in minutes.">
+  <title>ValidusCast by ValidusTech: die concepts from a STEP file</title>
+  <meta name="description" content="ValidusCast generates a first-pass casting die design from the CAD of your part, with the reasoning behind each key decision.">
+  <meta property="og:title" content="ValidusCast by ValidusTech: die concepts from a STEP file">
+  <meta property="og:description" content="ValidusCast generates a first-pass casting die design from the CAD of your part, with the reasoning behind each key decision.">
   <meta property="og:image" content="https://validuscast.github.io/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
 </head>
 <body>
 
@@ -22,7 +22,8 @@
       <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
       <ul class="nav-links">
         <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="about.html">About</a></li>
+        <li><a href="capabilities.html">Capabilities</a></li>
+        <li><a href="research.html">Research</a></li>
         <li><a href="blogs.html">Blogs</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -30,51 +31,50 @@
   </header>
 
   <main>
-    <section class="wrap strip">
-      <p class="product">ValidusCast, by ValidusTech</p>
-      <ol class="map">
-        <li><span>01</span><b>Part</b>STEP file</li>
-        <li class="vc"><span>02</span><b>Die design</b>Minutes</li>
-        <li class="vc"><span>03</span><b>Cooling result</b>Seconds</li>
-        <li class="vc"><span>04</span><b>Drawings and machining list</b>PDF and table</li>
-      </ol>
+    <section class="wrap hero7">
+      <div>
+        <h1>Die concepts your designer can check, correct and stand behind.</h1>
+        <p class="lead">Send a STEP file. Get a reviewed concept, with the reasoning behind each key decision.</p>
+        <p class="proof"><b>28 min</b>to generate this gearbox cover die, plus review.</p>
+        <div class="btns"><a class="btn" href="contact.html">Send us a part</a><a class="btn ghost" href="#story">See a full job</a></div>
+      </div>
+      <figure class="hero-vid">
+        <video autoplay muted loop playsinline preload="auto" width="1280" height="720" poster="assets/img/gearbox-die-poster.jpg" aria-label="Gearbox cover turning into its casting die">
+          <source src="assets/video/gearbox-die.mp4" type="video/mp4">
+        </video>
+        <span class="tag">Gearbox cover · concept layout</span>
+      </figure>
     </section>
 
-    <section class="wrap stage">
-      <div class="panel" data-viewer="gearbox" data-src="assets/data/gearbox">
-        <h1>Hours of die design.<br>Done in minutes.</h1>
-        <div class="view">
-          <canvas aria-label="Gearbox cover and its casting die in 3D. Drag to turn."></canvas>
-          <img class="fallback" src="assets/img/gearbox-still.jpg" width="1600" height="1000" alt="Gearbox cover">
-          <p class="hint">Drag to turn</p>
-          <p class="tag">Concept layout</p>
+    <section class="story" id="story" data-frames="assets/story/" aria-label="One job from part to die: HPDC housing">
+      <div class="story-pin wrap">
+        <p class="story-head"><i></i>One job, from part to die: HPDC housing</p>
+        <div class="story-steps">
+          <div class="sstep on"><span class="k">01 / 07</span><h2>Your part</h2><p>You send the STEP file of the part. Nothing else is needed to start.</p><dl class="facts"><div><dt>Size</dt><dd>84 × 271 × 263 mm</dd></div><div><dt>Weight</dt><dd>1.37 kg</dd></div><div><dt>Wall</dt><dd>3.6 mm</dd></div><div><dt>Process</dt><dd>HPDC, AC-44100</dd></div></dl></div>
+          <div class="sstep"><span class="k">02 / 07</span><h2>The as-cast part</h2><p>The part as it leaves the die. <span class="hl">Yellow</span> is the metal we add: machining stock on the faces you machine, small holes filled for drilling, and contraction allowance.</p><dl class="facts"><div><dt>Machining stock</dt><dd>1.3 mm, 11 faces</dd></div><div><dt>Holes filled</dt><dd>10</dd></div><div><dt>Contraction</dt><dd>1.0 %</dd></div><div><dt>Draft</dt><dd>0.6° / 1.2° cores</dd></div></dl></div>
+          <div class="sstep"><span class="k">03 / 07</span><h2>Gating</h2><p>Biscuit, runner, gates, overflows and vents, sized to the part and the machine.</p><dl class="facts"><div><dt>Gates</dt><dd>3, at 40 m/s</dd></div><div><dt>Overflows</dt><dd>6, with vents</dd></div><div><dt>Fill time</dt><dd>49.5 ms</dd></div><div><dt>Yield</dt><dd>76 %</dd></div></dl></div>
+          <div class="sstep"><span class="k">04 / 07</span><h2>Filling</h2><p>How the metal fills the cavity. Left to right: metal temperature, metal speed, and air still in the cavity (blue).</p><dl class="facts"><div><dt>Fill</dt><dd>54 ms</dd></div><div><dt>Metal at the end</dt><dd>99.4 %</dd></div></dl><span class="flag">Test run on an earlier gating with 4 gates</span></div>
+          <div class="sstep"><span class="k">05 / 07</span><h2>Solidification</h2><p>Where the casting freezes last. Colour shows metal temperature, red hot to blue cold.</p><span class="flag">Test run on an earlier gating with 4 gates</span></div>
+          <div class="sstep"><span class="k">06 / 07</span><h2>The die</h2><p>Cover half, ejector half, slide, ejector pins and cooling lines, built around the cavity.</p><dl class="facts"><div><dt>Machine</dt><dd>840 t</dd></div><div><dt>Slide</dt><dd>1, hydraulic</dd></div><div><dt>Ejector pins</dt><dd>30</dd></div><div><dt>Cooling lines</dt><dd>4</dd></div></dl></div>
+          <div class="sstep"><span class="k">07 / 07</span><h2>What you get</h2><p>Files your die designer can open, check and correct.</p><dl class="facts"><div><dt>3D</dt><dd>Die + 43 part files</dd></div><div><dt>Drawings</dt><dd>24 pages</dd></div><div><dt>Bill of materials</dt><dd>43 lines</dd></div><div><dt>Machining</dt><dd>16 holes, 2 set-ups</dd></div></dl><p style="margin-top:22px"><a class="btn" href="contact.html">Send us a part</a></p></div>
         </div>
-        <div class="controls">
-          <div class="seg" role="group" aria-label="Show">
-            <button type="button" data-view="part" aria-pressed="true">Part</button>
-            <button type="button" data-view="die" aria-pressed="false">Die</button>
-          </div>
-          <p class="note">Gearbox cover, 290 × 240 × 298&nbsp;mm. First-pass die generated in 28 minutes.<br>The die shown is a concept layout. A die designer reviews it before steel is cut.</p>
+        <div class="story-media">
+          <canvas aria-label="HPDC housing: part, as-cast part, gating and die"></canvas>
+          <div class="sv"><video muted loop playsinline preload="none" width="1508" height="722" poster="assets/img/filling-poster.jpg"><source src="assets/video/filling.mp4" type="video/mp4"></video></div>
+          <div class="sv"><video muted loop playsinline preload="none" width="730" height="490" poster="assets/img/solid-poster.jpg"><source src="assets/video/solidification.mp4" type="video/mp4"></video></div>
+          <p class="story-legend"><span><i style="background:#c8202a"></i>Biscuit, runner, gates</span><span><i style="background:#ee9a33"></i>Overflows</span><span><i style="background:#fff44f;box-shadow:inset 0 0 0 1px #d9cf2c"></i>Added metal</span><span><i style="background:#3b66e6"></i>Slide</span></p>
         </div>
+        <div class="story-bar" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
       </div>
+    </section>
 
-      <div class="panel" data-viewer="cooling" data-src="assets/data/brake-lever">
-        <h2 class="h1">Cooling results<br>in seconds.</h2>
-        <div class="view">
-          <canvas aria-label="Brake lever coloured by temperature. Drag to turn."></canvas>
-          <img class="fallback" src="assets/img/lever-still.jpg" width="1200" height="800" alt="Brake lever coloured by temperature">
-          <p class="hint">Drag to turn</p>
-          <div class="legend"><output data-out="lo"></output><i class="heat-bar"></i><output data-out="hi"></output></div>
-        </div>
-        <div class="controls sim">
-          <label><span>Pour <output data-out="pour"></output></span><input type="range" name="pour" step="1" value="740"></label>
-          <label><span>Mould <output data-out="mould"></output></span><input type="range" name="mould" step="1" value="60"></label>
-          <button class="btn" type="button" data-go>Show cooling</button>
-          <label class="time"><span>Time after pour <output data-out="time"></output></span><input type="range" name="time" min="0" step="1" value="0"></label>
-          <p class="note">Brake lever, LM6, sand mould. The mould temperatures are for sand casting. This demo shows stored simulation results for the temperatures you choose. Our trained model returns the same cooling history in under 3 seconds, for parts close to the shapes it was trained on.</p>
-          <p class="note">Cooling only. Filling, porosity and solidification time are not shown.</p>
-        </div>
-      </div>
+    <section class="sec wrap">
+      <div class="sec-head"><h2>How we work with you</h2><p class="grey"><a class="link" href="capabilities.html#work-with-us">How a pilot runs</a></p></div>
+      <ul class="offers">
+        <li class="card offer"><span class="card-k">01</span><b>Free pilot on one part</b><p>Send one STEP file under NDA. You get a first-pass die, preliminary drawings and the machining list. No cost.</p></li>
+        <li class="card offer"><span class="card-k">02</span><b>Per-part service</b><p>We run ValidusCast on each new part and deliver the die files, drawings and machining list for your die designer to finish.</p></li>
+        <li class="card offer"><span class="card-k">03</span><b>Joint development</b><p>For recurring part families. We fit the die rules to your shop practice and extend cooling results to your parts.</p></li>
+      </ul>
     </section>
 
     <section class="wrap">
@@ -84,7 +84,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="assets/js/viewers.js?v=4"></script>
 
   <footer class="footer">
     <div class="wrap">
@@ -98,6 +97,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=4"></script>
+  <script src="assets/js/main.js?v=7"></script>
+  <script src="assets/js/story.js?v=7"></script>
 </body>
 </html>
